@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CSS Component Generator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== TOP NAVBAR ===== -->
+  <nav class="navbar">
+    <div class="nav-logo">🎨 CSS Generator</div>
+    <div class="nav-info">
+      Pooja Puri &nbsp;|&nbsp; puripooja490@gmail.com
+    </div>
+  </nav>
+
+  <!-- ===== TABS ===== -->
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('box', this)">
+      📦 Box Generator
+    </button>
+    <button class="tab" onclick="switchTab('header', this)">
+      🔝 Header Generator
+    </button>
+    <button class="tab" onclick="switchTab('footer', this)">
+      🔻 Footer Generator
+    </button>
+    <button class="tab" onclick="switchTab('button', this)">
+      Button Generator
+    </button>
+    <button class="tab" onclick="switchTab('pricing', this)">
+      Pricing Card
+    </button>
+  </div>
+
+  <!-- ===== MAIN LAYOUT ===== -->
+  <div class="main">
+
+    <!-- ============ BOX GENERATOR ============ -->
+    <div id="box" class="section active">
+
+      <div class="controls">
+        <h2>Box / Card Generator</h2>
+
+        <label>Background Color</label>
+        <input type="color" id="boxBg" value="#ffffff" />
+
+        <label>Border Radius: <span id="boxRadiusVal">12</span>px</label>
+        <input type="range" id="boxRadius" min="0" max="50" value="12" />
+
+        <label>Padding: <span id="boxPaddingVal">24</span>px</label>
+        <input type="range" id="boxPadding" min="0" max="80" value="24" />
+
+        <label>Shadow Blur: <span id="boxShadowVal">20</span>px</label>
+        <input type="range" id="boxShadow" min="0" max="60" value="20" />
+
+        <label>Shadow Color</label>
+        <input type="color" id="boxShadowColor" value="#000000" />
+
+        <label>Shadow Opacity: <span id="boxOpacityVal">0.15</span></label>
+        <input type="range" id="boxOpacity" min="0" max="100" value="15" />
+
+        <label>Border Width: <span id="boxBorderVal">0</span>px</label>
+        <input type="range" id="boxBorder" min="0" max="10" value="0" />
+
+        <label>Border Color</label>
+        <input type="color" id="boxBorderColor" value="#cccccc" />
+
+        <label>Text Color</label>
+        <input type="color" id="boxTextColor" value="#333333" />
+
+        <label>Bottom Text</label>
+        <input type="text" id="boxBottomText" value="Write your text here" />
+
+      </div>
+
+      <div class="preview-code">
+        <div class="preview-area">
+          <h3>Live Preview</h3>
+          <div class="preview-box" id="boxPreview">
+            <h3>Card Title</h3>
+            <p>This is your card component. 
+            Adjust the controls to see live changes!</p>
+            <p class="card-custom-text" id="boxCustomText">Write your text here</p>
+          </div>
+        </div>
+
+        <div class="code-area">
+          <h3>Generated CSS <button class="copy-btn" 
+          onclick="copyCode('boxCode')">Copy</button></h3>
+          <pre id="boxCode"></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ HEADER GENERATOR ============ -->
+    <div id="header" class="section">
+
+      <div class="controls">
+        <h2>Header Generator</h2>
+
+        <label>Logo Text</label>
+        <input type="text" id="headerLogo" 
+        value="MyBrand" oninput="updateHeader()" />
+
+        <label>Nav Links (comma separated)</label>
+        <input type="text" id="headerLinks" 
+        value="Home,About,Services,Contact" oninput="updateHeader()" />
+
+        <label>Background Color</label>
+        <input type="color" id="headerBg" value="#1a1a2e" />
+
+        <label>Text Color</label>
+        <input type="color" id="headerText" value="#ffffff" />
+
+        <label>Padding: <span id="headerPadVal">16</span>px</label>
+        <input type="range" id="headerPad" min="8" max="40" value="16" />
+
+        <label>Font Size: <span id="headerFontVal">16</span>px</label>
+        <input type="range" id="headerFont" min="12" max="24" value="16" />
+
+        <label>Sticky Header</label>
+        <select id="headerSticky" onchange="updateHeader()">
+          <option value="relative">No</option>
+          <option value="sticky">Yes</option>
+        </select>
+
+      </div>
+
+      <div class="preview-code">
+        <div class="preview-area">
+          <h3>Live Preview</h3>
+          <div id="headerPreview"></div>
+        </div>
+
+        <div class="code-area">
+          <h3>Generated Code <button class="copy-btn" 
+          onclick="copyCode('headerCode')">Copy</button></h3>
+          <pre id="headerCode"></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ FOOTER GENERATOR ============ -->
+    <div id="footer" class="section">
+
+      <div class="controls">
+        <h2>Footer Generator</h2>
+
+        <label>Columns</label>
+        <select id="footerCols" onchange="updateFooter()">
+          <option value="1">1 Column</option>
+          <option value="2">2 Columns</option>
+          <option value="3" selected>3 Columns</option>
+        </select>
+
+        <label>Column 1 Text</label>
+        <input type="text" id="footerCol1" 
+        value="About Us" oninput="updateFooter()" />
+
+        <label>Column 2 Text</label>
+        <input type="text" id="footerCol2" 
+        value="Quick Links" oninput="updateFooter()" />
+
+        <label>Column 3 Text</label>
+        <input type="text" id="footerCol3" 
+        value="Contact" oninput="updateFooter()" />
+
+        <label>Background Color</label>
+        <input type="color" id="footerBg" value="#1a1a2e" />
+
+        <label>Text Color</label>
+        <input type="color" id="footerText" value="#ffffff" />
+
+        <label>Copyright Text</label>
+        <input type="text" id="footerCopy" 
+        value="© 2025 MyBrand" oninput="updateFooter()" />
+
+        <label>Padding: <span id="footerPadVal">40</span>px</label>
+        <input type="range" id="footerPad" min="16" max="80" value="40" />
+
+      </div>
+
+      <div class="preview-code">
+        <div class="preview-area">
+          <h3>Live Preview</h3>
+          <div id="footerPreview"></div>
+        </div>
+
+        <div class="code-area">
+          <h3>Generated Code <button class="copy-btn" 
+          onclick="copyCode('footerCode')">Copy</button></h3>
+          <pre id="footerCode"></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ BUTTON GENERATOR ============ -->
+    <div id="button" class="section">
+
+      <div class="controls">
+        <h2>Button Generator</h2>
+
+        <label>Button Text</label>
+        <input type="text" id="btnText" value="Get Started" />
+
+        <label>Background Color</label>
+        <input type="color" id="btnBg" value="#7c6fef" />
+
+        <label>Text Color</label>
+        <input type="color" id="btnTextColor" value="#ffffff" />
+
+        <label>Border Radius: <span id="btnRadiusVal">8</span>px</label>
+        <input type="range" id="btnRadius" min="0" max="40" value="8" />
+
+        <label>Padding X: <span id="btnPadXVal">24</span>px</label>
+        <input type="range" id="btnPadX" min="8" max="60" value="24" />
+
+        <label>Padding Y: <span id="btnPadYVal">12</span>px</label>
+        <input type="range" id="btnPadY" min="6" max="30" value="12" />
+
+        <label>Font Size: <span id="btnFontVal">15</span>px</label>
+        <input type="range" id="btnFont" min="12" max="24" value="15" />
+
+        <label>Shadow</label>
+        <select id="btnShadow">
+          <option value="soft" selected>Soft</option>
+          <option value="none">None</option>
+          <option value="strong">Strong</option>
+        </select>
+      </div>
+
+      <div class="preview-code">
+        <div class="preview-area">
+          <h3>Live Preview</h3>
+          <div class="button-preview-wrap">
+            <button class="generated-btn" id="buttonPreview">Get Started</button>
+          </div>
+        </div>
+
+        <div class="code-area">
+          <h3>Generated Code <button class="copy-btn"
+          onclick="copyCode('buttonCode')">Copy</button></h3>
+          <pre id="buttonCode"></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ PRICING CARD GENERATOR ============ -->
+    <div id="pricing" class="section">
+
+      <div class="controls">
+        <h2>Pricing Card Generator</h2>
+
+        <label>Plan Name</label>
+        <input type="text" id="pricePlan" value="Pro Plan" />
+
+        <label>Price</label>
+        <input type="text" id="priceAmount" value="$29" />
+
+        <label>Subtitle</label>
+        <input type="text" id="priceSubtitle" value="For growing teams" />
+
+        <label>Features (comma separated)</label>
+        <input type="text" id="priceFeatures" value="Unlimited projects,Priority support,Advanced analytics" />
+
+        <label>Button Text</label>
+        <input type="text" id="priceButton" value="Choose Plan" />
+
+        <label>Card Background</label>
+        <input type="color" id="priceBg" value="#ffffff" />
+
+        <label>Accent Color</label>
+        <input type="color" id="priceAccent" value="#16a34a" />
+
+        <label>Text Color</label>
+        <input type="color" id="priceText" value="#1f2937" />
+
+        <label>Radius: <span id="priceRadiusVal">16</span>px</label>
+        <input type="range" id="priceRadius" min="0" max="40" value="16" />
+      </div>
+
+      <div class="preview-code">
+        <div class="preview-area">
+          <h3>Live Preview</h3>
+          <div id="pricingPreview"></div>
+        </div>
+
+        <div class="code-area">
+          <h3>Generated Code <button class="copy-btn"
+          onclick="copyCode('pricingCode')">Copy</button></h3>
+          <pre id="pricingCode"></pre>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end main -->
+
+  <!-- ===== BOTTOM BUTTON ===== -->
+  <div class="built-for">
+    <a href="https://digitalheroesco.com" target="_blank">
+      <button class="dh-btn">🚀 Built for Digital Heroes</button>
+    </a>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

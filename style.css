@@ -1,0 +1,384 @@
+/* ===== RESET & BASE ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: #0f0f1a;
+  color: #ffffff;
+  min-height: 100vh;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 28px;
+  background: #1a1a2e;
+  border-bottom: 2px solid #3a3a5c;
+}
+
+.nav-logo {
+  font-size: 20px;
+  font-weight: 700;
+  color: #7c6fef;
+}
+
+.nav-info {
+  font-size: 13px;
+  color: #aaaacc;
+}
+
+/* ===== TABS ===== */
+.tabs {
+  display: flex;
+  gap: 8px;
+  padding: 16px 28px;
+  background: #13132b;
+  border-bottom: 1px solid #2a2a4a;
+}
+
+.tab {
+  padding: 10px 22px;
+  border: 2px solid #3a3a5c;
+  border-radius: 8px;
+  background: transparent;
+  color: #aaaacc;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.tab:hover {
+  border-color: #7c6fef;
+  color: #ffffff;
+}
+
+.tab.active {
+  background: #7c6fef;
+  border-color: #7c6fef;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* ===== MAIN LAYOUT ===== */
+.main {
+  padding: 24px 28px;
+}
+
+/* ===== SECTIONS ===== */
+.section {
+  display: none;
+}
+
+.section.active {
+  display: flex;
+  gap: 24px;
+}
+
+/* ===== LEFT CONTROLS ===== */
+.controls {
+  width: 280px;
+  min-width: 280px;
+  background: #1a1a2e;
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: fit-content;
+}
+
+.controls h2 {
+  font-size: 16px;
+  color: #7c6fef;
+  margin-bottom: 6px;
+  border-bottom: 1px solid #2a2a4a;
+  padding-bottom: 10px;
+}
+
+.controls label {
+  font-size: 12px;
+  color: #aaaacc;
+  margin-top: 4px;
+}
+
+.controls input[type="range"] {
+  width: 100%;
+  accent-color: #7c6fef;
+  cursor: pointer;
+}
+
+.controls input[type="color"] {
+  width: 100%;
+  height: 36px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  background: none;
+}
+
+.controls input[type="text"] {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid #3a3a5c;
+  background: #0f0f1a;
+  color: #ffffff;
+  font-size: 13px;
+}
+
+.controls input[type="text"]:focus {
+  outline: none;
+  border-color: #7c6fef;
+}
+
+.controls select {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid #3a3a5c;
+  background: #0f0f1a;
+  color: #ffffff;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+/* ===== RIGHT SIDE ===== */
+.preview-code {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ===== PREVIEW AREA ===== */
+.preview-area {
+  background: #1a1a2e;
+  border-radius: 12px;
+  padding: 20px;
+  min-height: 200px;
+}
+
+.preview-area h3 {
+  font-size: 13px;
+  color: #aaaacc;
+  margin-bottom: 16px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Box preview content */
+.preview-box {
+  padding: 24px;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #333333;
+  max-width: 340px;
+  transition: all 0.2s;
+}
+
+.preview-box h3 {
+  font-size: 18px;
+  margin-bottom: 10px;
+  color: inherit;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.preview-box p {
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 16px;
+  color: inherit;
+}
+
+.card-custom-text {
+  font-weight: 600;
+  margin-bottom: 0;
+}
+
+/* Button preview */
+.button-preview-wrap {
+  min-height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.generated-btn {
+  border: none;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.generated-btn:hover {
+  transform: translateY(-2px);
+}
+
+/* Pricing preview */
+#pricingPreview {
+  display: flex;
+  justify-content: center;
+}
+
+.price-card-preview {
+  width: 100%;
+  max-width: 320px;
+  padding: 28px;
+}
+
+.price-card-preview h3 {
+  margin-top: 18px;
+  margin-bottom: 6px;
+  font-size: 24px;
+  color: inherit;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.price-card-preview p {
+  font-size: 14px;
+  opacity: 0.72;
+}
+
+.price-badge {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 999px;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.price-amount {
+  margin: 18px 0;
+  font-size: 38px;
+  font-weight: 800;
+}
+
+.price-amount span {
+  font-size: 14px;
+  font-weight: 500;
+  opacity: 0.72;
+}
+
+.price-card-preview ul {
+  padding-left: 18px;
+  line-height: 1.9;
+  font-size: 14px;
+}
+
+.price-card-preview button {
+  width: 100%;
+  margin-top: 22px;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ===== CODE AREA ===== */
+.code-area {
+  background: #1a1a2e;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.code-area h3 {
+  font-size: 13px;
+  color: #aaaacc;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.copy-btn {
+  padding: 4px 14px;
+  background: #7c6fef;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+
+.copy-btn:hover {
+  background: #5a4fd4;
+}
+
+pre {
+  background: #0f0f1a;
+  border-radius: 8px;
+  padding: 16px;
+  font-size: 13px;
+  color: #a8d8a8;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  line-height: 1.6;
+  min-height: 80px;
+  border: 1px solid #2a2a4a;
+}
+
+/* ===== BUILT FOR BUTTON ===== */
+.built-for {
+  text-align: center;
+  padding: 28px;
+}
+
+.dh-btn {
+  padding: 12px 32px;
+  background: linear-gradient(135deg, #7c6fef, #5a4fd4);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 20px rgba(124, 111, 239, 0.4);
+}
+
+.dh-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 28px rgba(124, 111, 239, 0.6);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .section.active {
+    flex-direction: column;
+  }
+
+  .controls {
+    width: 100%;
+    min-width: unset;
+  }
+
+  .tabs {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .tab {
+    font-size: 12px;
+    padding: 8px 14px;
+  }
+
+  .navbar {
+    flex-direction: column;
+    gap: 6px;
+    text-align: center;
+  }
+}
