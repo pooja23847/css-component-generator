@@ -23,4 +23,4 @@ You can view and test the live project here:
 2. Adjust the sliders, colors, or parameters to design your component.
 3. Click on the code box to copy the generated CSS.
 4. Paste the code into your project's stylesheet, and you're good to go!
-5.
+
